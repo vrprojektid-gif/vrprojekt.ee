@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lehte ei leitud | Viirman OÜ</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=barlow:400,500,600|barlow-semi-condensed:500,600,700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script>
+  // Vana WordPressi lehe aadressid suunatakse uue lehe vastavatesse jaotistesse
+  (function () {
+    var map = {
+      'meist': '/#meist',
+      'kontakt': '/#kontakt',
+      'tehtud-tood': '/#tehtud-tood',
+      'teenused': '/#teenused',
+      'veevarustus-kanalisatsioon': '/hoone-veevarustus-ja-kanalisatsioon/',
+      'tehnilised-tingimused': '/noanded/tehnilised-tingimused/',
+      'vee-ja-kanalisatsiooni-projekti-tellimine-mida-see-endast-kujutab': '/hoone-veevarustus-ja-kanalisatsioon/',
+      'blogi': '/noanded/',
+      'category': '/noanded/',
+      'author': '/',
+      'privaatsuspoliitika': '/'
+    };
+    var path = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    if (path.indexOf('projekti-digitaliseerimine') !== -1) { location.replace('/#teenused'); return; }
+    var first = path.split('/')[0];
+    if (map[first]) location.replace(map[first]);
+  })();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Viirman OÜ</a>
+  </div>
+</header>
+<main class="section">
+  <div class="wrap">
+    <h1>Lehte ei leitud</h1>
+    <p class="intro">Seda lehte enam ei ole. Kõik meie teenused, veevajaduse kalkulaator ja kontaktid on avalehel.</p>
+    <p><a class="btn" href="/">Mine avalehele</a></p>
+    <p class="hint" lang="en">Page not found. <a href="/en/">Go to the English home page</a>.</p>
+  </div>
+</main>
+</body>
+</html>

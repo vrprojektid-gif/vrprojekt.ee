@@ -18,6 +18,7 @@
       sum: 'Normvooluhulkade summa ΣQn', max: 'Suurim normvooluhulk Qn1', qa: 'Arvutusvooluhulk Qa',
       day: 'Ööpäevane veetarbimine (max)', range: 'vahemik', perDay: 'm³/ööp', fittings: 'Veevõtuseadmed:',
       subject: 'Hinnapäring – veevajaduse arvutus',
+      formIntro: 'Veevajaduse arvutus vrprojekt.ee kalkulaatoriga:\n',
       hello: 'Tere!\n\nSoovin hinnapakkumist. Arvutasin vrprojekt.ee lehel hoone veevajaduse:\n',
       tail: '\nKinnistu aadress:\nKatastritunnus:\nLisainfo:\n',
       empty: 'Sisesta vähemalt üks veevõtuseade.',
@@ -29,6 +30,7 @@
       sum: 'Sum of normative flows ΣQn', max: 'Largest normative flow Qn1', qa: 'Design flow Qa',
       day: 'Daily water use (max)', range: 'range', perDay: 'm³/day', fittings: 'Water fittings:',
       subject: 'Quote request – water demand calculation',
+      formIntro: 'Water demand calculation from the vrprojekt.ee calculator:\n',
       hello: 'Hello,\n\nI would like a quote. I calculated the building water demand on vrprojekt.ee:\n',
       tail: '\nProperty address:\nCadastral number:\nOther details:\n',
       empty: 'Enter at least one water fitting.',
@@ -142,6 +144,7 @@
       out.box.classList.add('is-empty');
       out.msg.textContent = T.empty;
       set(out.max, '–'); set(out.qa, '–'); set(out.qh, '–'); set(out.how, '');
+      calcText = '';
       out.mail.setAttribute('aria-disabled', 'true');
       return;
     }
@@ -158,9 +161,30 @@
     var body = T.hello + r.lines.join('\n') + '\n\n' +
       T.qa + ': ' + f(r.qa) + ' l/s\n' +
       (r.dMax > 0 ? T.day + ': ' + f(r.dMax) + ' ' + T.perDay + '\n' : '') + T.tail;
-    out.mail.href = 'mailto:vrprojektid@gmail.com?subject=' + encodeURIComponent(T.subject) +
+    calcText = T.formIntro + r.lines.join('\n') + '\n\n' + T.qa + ': ' + f(r.qa) + ' l/s' +
+      (r.dMax > 0 ? '\n' + T.day + ': ' + f(r.dMax) + ' ' + T.perDay : '') + '\n';
+    out.mail.href = quoteMsg ? '#paring' : 'mailto:vrprojektid@gmail.com?subject=' + encodeURIComponent(T.subject) +
       '&body=' + encodeURIComponent(body);
   }
+
+  // Arvutuse lisamine hinnapäringu vormi
+  var calcText = '', inserted = '', quoteMsg = document.getElementById('quote-msg');
+  out.mail.addEventListener('click', function (e) {
+    if (!quoteMsg || !calcText) return;
+    e.preventDefault();
+    var cur = quoteMsg.value;
+    if (inserted && cur.indexOf(inserted) !== -1) {
+      quoteMsg.value = cur.replace(inserted, calcText);
+    } else {
+      cur = cur.replace(/\s+$/, '');
+      quoteMsg.value = cur ? cur + '\n\n' + calcText : calcText;
+    }
+    inserted = calcText;
+    var formEl = document.getElementById('paring');
+    formEl.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    var first = formEl.querySelector('input:not([type=hidden]):not(.hp)');
+    if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 400);
+  });
 
   form.addEventListener('input', render);
   form.addEventListener('change', render);

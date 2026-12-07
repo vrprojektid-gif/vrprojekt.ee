@@ -148,6 +148,7 @@ a:hover { color: var(--ink); }
 .section { padding: 4.5rem 0; border-top: 1px solid var(--grid); }
 .section h2 { font-size: clamp(1.9rem, 3.4vw, 2.4rem); margin-bottom: 0.6rem; }
 .intro { color: var(--muted); max-width: 40rem; margin-bottom: 2.5rem; }
+.section h2 + .steps, .section h2 + .ticks, .section h2 + .services, .section h2 + .register, .section h2 + .faq, .section h2 + .related { margin-top: 1.75rem; }
 
 /* Services */
 .services {
@@ -252,6 +253,79 @@ a:hover { color: var(--ink); }
 .calc-result .btn { text-align: center; }
 .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
 
+/* FAQ */
+.faq { max-width: 46rem; border-top: 2px solid var(--ink); }
+.qa { border-bottom: 1px solid var(--grid); }
+.qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 0; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; font-family: var(--head); font-weight: 600; font-size: 1.5rem; line-height: 1; color: var(--v1); flex: none; }
+.qa[open] summary::after { content: "−"; }
+.qa summary h3 { font-size: 1.25rem; }
+.qa summary:hover h3 { color: var(--v1); }
+.qa p { color: var(--muted); margin: 0 0 1.2rem; max-width: 40rem; }
+
+/* Service subpages */
+.page-hero .wrap { padding-top: 2.5rem; padding-bottom: 3.5rem; max-width: var(--wrap); }
+.page-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); letter-spacing: -0.01em; margin: 0.9rem 0 1.1rem; max-width: 44rem; }
+.page-hero .lead { max-width: 42rem; }
+.page-hero.v1 h1 { border-left: 6px solid var(--v1); padding-left: 1rem; }
+.page-hero.k1 h1 { border-left: 6px solid var(--k1); padding-left: 1rem; }
+.crumbs { font-size: 0.95rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--v1); }
+.ticks { list-style: none; margin: 0; padding: 0; max-width: 44rem; display: grid; gap: 0.6rem; }
+.ticks li { position: relative; padding-left: 1.6rem; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 0.9rem; height: 3px; border-radius: 2px; background: var(--v1); }
+.aside { margin-top: 1.5rem; color: var(--muted); max-width: 44rem; }
+.related { font-family: var(--head); font-weight: 600; font-size: 1.3rem; max-width: 44rem; }
+.related span { font-family: var(--body); font-weight: 400; font-size: 1.05rem; color: var(--muted); }
+.more-link { display: inline-block; margin-top: 0.5rem; font-weight: 500; }
+
+/* Advice articles */
+.page-hero .meta { font-size: 0.95rem; color: var(--muted); margin: 0; }
+.prose { padding-top: 1rem; padding-bottom: 4rem; }
+.prose > * { max-width: 46rem; }
+.prose > h2 { font-size: clamp(1.6rem, 2.8vw, 2rem); margin: 3rem 0 0.9rem; }
+.prose > p { max-width: 44rem; }
+.prose > p a, .prose .ticks a { font-weight: 500; }
+.prose .ticks { margin: 0.25rem 0 1rem; }
+.prose .ticks b { font-weight: 600; }
+.prose .steps { margin-top: 1.5rem; }
+.summary { border: 2px solid var(--ink); background: #fff; padding: 1.25rem 1.5rem 1.4rem; margin-top: 0.5rem; }
+.summary h2 { font-size: 1.3rem; margin: 0 0 0.75rem; }
+.summary .ticks { margin: 0; }
+.article-cta { margin-top: 1.5rem; }
+.source { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--grid); font-size: 0.9rem; color: var(--muted); }
+.article-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; max-width: 46rem; }
+.article-list li { border-top: 4px solid var(--v1); padding-top: 1rem; }
+.article-list h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+.article-list h2 a { color: var(--ink); text-decoration: none; }
+.article-list h2 a:hover { color: var(--v1); text-decoration: underline; }
+.article-list p { color: var(--muted); }
+
+/* Quote form */
+.contact .wrap > div > .stamp { margin-top: 1.75rem; }
+.quote { background: #fff; border: 2px solid var(--ink); padding: 1.5rem; display: grid; gap: 1rem; }
+.quote h3 { font-size: 1.5rem; }
+.quote .f-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.quote .f { display: grid; gap: 0.3rem; }
+.quote .f > span { font-size: 0.95rem; font-weight: 500; }
+.quote .f i { font-style: normal; font-weight: 400; color: var(--muted); }
+.quote input[type="text"], .quote input[type="tel"], .quote input[type="email"], .quote select, .quote textarea {
+  font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--muted); border-radius: 3px; padding: 0.6rem 0.7rem; width: 100%;
+}
+.quote textarea { resize: vertical; min-height: 7rem; }
+.quote input:focus-visible, .quote select:focus-visible, .quote textarea:focus-visible { outline: 3px solid var(--v1); outline-offset: 1px; }
+.quote input[type="file"] { font: inherit; font-size: 0.95rem; }
+.quote small { font-size: 0.85rem; color: var(--muted); }
+.quote .f-check { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.95rem; }
+.quote .f-check input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--v1); flex: none; }
+.quote .btn { border: 0; cursor: pointer; justify-self: start; }
+.quote .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.foot .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.foot a { color: var(--muted); }
+
 /* Projects register */
 .register { width: 100%; border-collapse: collapse; max-width: 56rem; }
 .register th, .register td {
@@ -283,6 +357,7 @@ a:hover { color: var(--ink); }
 .stamp > div:nth-child(2n) { border-right: 0; }
 .stamp > div:nth-last-child(-n+2) { border-bottom: 0; }
 .stamp .wide { grid-column: 1 / -1; border-right: 0; }
+.stamp.s5 > div:nth-last-child(2) { border-bottom: 1px solid var(--ink); }
 .stamp dt { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.15rem; }
 .stamp dd { margin: 0; font-family: var(--head); font-weight: 600; font-size: 1.35rem; overflow-wrap: anywhere; }
 .stamp dd a { color: var(--ink); }
@@ -310,6 +385,8 @@ a:hover { color: var(--ink); }
   .register th, .register td { border: 0; padding: 0; }
   .register tbody th { margin-bottom: 0.25rem; }
   .stamp { grid-template-columns: 1fr; }
+  .quote .f-row { grid-template-columns: 1fr; }
+  .quote { padding: 1.1rem; }
   .stamp > div { border-right: 0; border-bottom: 1px solid var(--ink); }
   .stamp > div:nth-last-child(-n+2) { border-bottom: 1px solid var(--ink); }
   .stamp > div:last-child { border-bottom: 0; }
