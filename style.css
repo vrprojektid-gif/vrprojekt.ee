@@ -323,6 +323,8 @@ a:hover { color: var(--ink); }
 .quote .f-check input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--v1); flex: none; }
 .quote .btn { border: 0; cursor: pointer; justify-self: start; }
 .quote .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.quote .btn[disabled] { opacity: 0.6; cursor: wait; }
+.form-status { margin: 0; padding: 0.75rem 1rem; border-left: 4px solid var(--k1); background: #fbf3ec; }
 .foot .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .foot a { color: var(--muted); }
 
